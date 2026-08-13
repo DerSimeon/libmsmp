@@ -1,0 +1,68 @@
+{
+  "name": "@libmsmp/core",
+  "version": "0.1.0",
+  "description": "Client for the official Minecraft Server Management Protocol (MSMP): WebSocket + JSON-RPC 2.0.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Simeon L <dev@simeon.lol>",
+  "homepage": "https://github.com/DerSimeon/libmsmp/tree/main/packages/core#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DerSimeon/libmsmp.git",
+    "directory": "packages/core"
+  },
+  "bugs": "https://github.com/DerSimeon/libmsmp/issues",
+  "keywords": [
+    "minecraft",
+    "msmp",
+    "management-protocol",
+    "json-rpc",
+    "websocket",
+    "rcon-alternative",
+    "server-management"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "peerDependencies": {
+    "ajv": "^8.17.1"
+  },
+  "peerDependenciesMeta": {
+    "ajv": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/ws": "^8.5.13",
+    "ajv": "^8.17.1",
+    "selfsigned": "^2.4.1"
+  }
+}

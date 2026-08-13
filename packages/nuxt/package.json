@@ -1,0 +1,65 @@
+{
+  "name": "@libmsmp/nuxt",
+  "version": "0.1.0",
+  "description": "Nuxt module + composables for the Minecraft Server Management Protocol (MSMP).",
+  "type": "module",
+  "license": "MIT",
+  "author": "Simeon L <dev@simeon.lol>",
+  "homepage": "https://github.com/DerSimeon/libmsmp/tree/main/packages/nuxt#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DerSimeon/libmsmp.git",
+    "directory": "packages/nuxt"
+  },
+  "bugs": "https://github.com/DerSimeon/libmsmp/issues",
+  "keywords": [
+    "minecraft",
+    "msmp",
+    "nuxt",
+    "nuxt-module",
+    "management-protocol",
+    "vue"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/types.d.ts",
+      "import": "./dist/module.mjs"
+    }
+  },
+  "main": "./dist/module.mjs",
+  "types": "./dist/types.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "nuxt-module-build build",
+    "prepack": "nuxt-module-build build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@libmsmp/core": "workspace:*",
+    "@nuxt/kit": "^3.14.0",
+    "defu": "^6.1.4",
+    "ofetch": "^1.4.1"
+  },
+  "peerDependencies": {
+    "nuxt": "^3.14.0 || ^4.0.0"
+  },
+  "devDependencies": {
+    "@nuxt/module-builder": "^0.8.4",
+    "@nuxt/schema": "^3.14.0",
+    "@types/node": "^22.10.0",
+    "h3": "^1.13.0",
+    "nuxi": "^3.15.0",
+    "nuxt": "^3.14.0",
+    "vue": "^3.5.0"
+  }
+}
