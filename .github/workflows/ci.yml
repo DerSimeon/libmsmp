@@ -32,6 +32,11 @@ jobs:
       - name: Install
         run: yarn install --immutable
 
+      # Build first: @libmsmp/nuxt type-checks against @libmsmp/core's built
+      # declaration files, so core's dist must exist before typecheck.
+      - name: Build
+        run: yarn build
+
       - name: Lint
         run: yarn lint
 
@@ -40,6 +45,3 @@ jobs:
 
       - name: Test
         run: yarn test
-
-      - name: Build
-        run: yarn build
